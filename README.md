@@ -4,7 +4,7 @@
 
 ## 在线版
 
-**https://yy3323805-a11y.github.io/portfolio-2027/**
+**https://yy3323805-a11y.github.io/portfolio/**
 
 > 如果 GitHub 页面还在构建，通常等待 1–3 分钟即可。
 
@@ -49,7 +49,7 @@ index.html#page=7
 ## 文件结构
 
 ```text
-portfolio-2027/
+portfolio/
 ├─ index.html          网页入口
 ├─ portfolio.pdf       原始 PDF（供对照或下载）
 ├─ assets/
@@ -66,7 +66,7 @@ portfolio-2027/
 
 ## 放到网上
 
-这是纯静态网页，不需要后端。把 **整个 `portfolio-2027` 文件夹** 上传到以下任意服务即可获得公开网址：
+这是纯静态网页，不需要后端。把 **整个文件夹** 上传到以下任意服务即可获得公开网址：
 
 - Netlify Drop（最简单：把文件夹拖进网页）
 - GitHub Pages、Cloudflare Pages、Vercel
