@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0a">
+  <meta name="description" content="Architectural Design Portfolio 2027 — Jiakang Zhang. An interactive, offline page-by-page portfolio viewer.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jiakang Zhang — Architectural Design Portfolio 2027">
+  <meta property="og:description" content="Interactive architectural design portfolio, 22 pages.">
+  <meta property="og:url" content="https://yy3323805-a11y.github.io/portfolio-2027/">
+  <meta property="og:image" content="https://yy3323805-a11y.github.io/portfolio-2027/preview/desktop.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Jiakang Zhang — Architectural Design Portfolio 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0a'/%3E%3Crect x='12' y='12' width='40' height='40' fill='none' stroke='%23c9a66b' stroke-width='2'/%3E%3Ctext x='32' y='39' fill='%23f2eee6' font-family='Georgia,serif' font-size='21' text-anchor='middle'%3EJZ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="pages/page-01.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">JZ</span>
+        <span class="brand-text">
+          <span class="brand-name">Jiakang Zhang</span>
+          <span class="brand-sub">Architectural Design Portfolio 2027</span>
+        </span>
+      </div>
+
+      <nav class="top-actions" aria-label="Viewer controls">
+        <button class="tool-button" id="contentsToggle" type="button" aria-controls="contentsRail" aria-expanded="true" aria-label="Toggle contents">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="6" height="6"></rect>
+            <rect x="14" y="4" width="6" height="6"></rect>
+            <rect x="4" y="14" width="6" height="6"></rect>
+            <rect x="14" y="14" width="6" height="6"></rect>
+          </svg>
+          <span class="tool-label">Contents</span>
+        </button>
+
+        <a class="tool-button" href="portfolio.pdf" target="_blank" rel="noopener" aria-label="Open the original PDF" title="Open the original PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 3h8l4 4v14H6z"></path>
+            <path d="M14 3v4h4"></path>
+            <path d="M9 12h6M9 16h6"></path>
+          </svg>
+          <span class="tool-label">PDF</span>
+        </a>
+
+        <button class="tool-button" id="fullscreenToggle" type="button" aria-label="Enter fullscreen" title="Fullscreen (F)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"></path>
+          </svg>
+          <span class="tool-label" id="fullscreenLabel">Fullscreen</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <aside class="contents-rail" id="contentsRail" aria-label="Portfolio contents">
+        <div class="rail-inner">
+          <div class="rail-head">
+            <div class="rail-heading">
+              <span class="rail-title">Contents</span>
+              <span class="rail-count">22 pages</span>
+            </div>
+            <button class="rail-close" id="contentsClose" type="button" aria-label="Close contents">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"></path>
+              </svg>
+            </button>
+          </div>
+
+          <nav class="thumb-grid" id="thumbGrid" aria-label="Page thumbnails"></nav>
+        </div>
+      </aside>
+
+      <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+      <section class="stage" id="stage" aria-label="Portfolio viewer">
+        <div class="stage-view" id="stageView">
+          <button class="nav-button nav-prev" id="prevButton" type="button" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7"></path>
+            </svg>
+          </button>
+
+          <img class="page-image" id="pageImage"
+               src="pages/page-01.webp"
+               width="1530" height="1980"
+               alt="Architectural Design Portfolio 2027, page 1"
+               role="button" tabindex="0" aria-label="Zoom in on page 1"
+               decoding="async" fetchpriority="high" draggable="false">
+
+          <button class="nav-button nav-next" id="nextButton" type="button" aria-label="Next page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+
+          <div class="loading" id="loading" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="loading-text" id="loadingText">Loading page</span>
+          </div>
+        </div>
+
+        <footer class="stage-footer">
+          <div class="progress-track" aria-hidden="true">
+            <span class="progress-fill" id="progressFill"></span>
+          </div>
+
+          <div class="footer-row">
+            <button class="footer-nav footer-prev" id="prevFooter" type="button" aria-label="Previous page">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7"></path>
+              </svg>
+            </button>
+
+            <div class="page-counter" aria-hidden="true">
+              <span id="currentPage" class="current">01</span>
+              <span class="counter-sep">/</span>
+              <span id="totalPages" class="total">22</span>
+            </div>
+
+            <button class="footer-nav footer-next" id="nextFooter" type="button" aria-label="Next page">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+
+            <p class="footer-hint" id="viewerHint">← → navigate · click to zoom · F fullscreen</p>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="zoom-dialog" id="zoomDialog" aria-labelledby="zoomHeading">
+    <header class="zoom-head">
+      <div class="zoom-heading">
+        <span class="zoom-brand" id="zoomHeading">Jiakang Zhang / Portfolio 2027</span>
+        <span class="zoom-counter" id="zoomPage">Page 01 / 22</span>
+      </div>
+      <div class="zoom-tools">
+        <span class="zoom-hint">Scroll or pinch to explore</span>
+        <button class="zoom-close" id="zoomClose" type="button">Close</button>
+      </div>
+    </header>
+
+    <div class="zoom-scroller" id="zoomScroller">
+      <img class="zoom-image" id="zoomImage"
+           src="pages/page-01.webp"
+           width="1530" height="1980"
+           alt="Architectural Design Portfolio 2027, page 1, enlarged"
+           draggable="false">
+    </div>
+  </dialog>
+
+  <div class="sr-only" id="pageAnnouncement" aria-live="polite">Page 1 of 22</div>
+
+  <noscript>
+    <div class="noscript">
+      JavaScript is required for page navigation.
+      <a href="portfolio.pdf">Open the PDF</a>.
+    </div>
+  </noscript>
+
+  <script src="assets/viewer.js"></script>
+</body>
+</html>
