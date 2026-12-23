@@ -4,7 +4,7 @@
 
 ## 在线版
 
-**https://jk-z-yy.github.io/portfolio/**
+**https://jk-z-yy.github.io/P/**
 
 > 如果 GitHub 页面还在构建，通常等待 1–3 分钟即可。
 
@@ -49,7 +49,7 @@ index.html#page=7
 ## 文件结构
 
 ```text
-portfolio/
+P/
 ├─ index.html          网页入口
 ├─ portfolio.pdf       原始 PDF（供对照或下载）
 ├─ assets/
